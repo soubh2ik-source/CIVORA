@@ -3,7 +3,7 @@ import { siteConfig } from '../../config/siteConfig';
 
 /**
  * Editable Hero Visual Layer Stack (Right Side of Hero):
- * - Layer A: Monochrome Cityscape Photo (with smooth left warm off-white fade)
+ * - Layer A: Monochrome Cityscape Photo (anchored cleanly inside Hero Canvas above StatsStrip)
  * - Layer B: Geometric Arc / Radar SVG Overlay (toggleable via siteConfig)
  * - Layer C: Floating Status Pin (toggleable via siteConfig)
  */
@@ -13,7 +13,7 @@ export function HeroVisualLayer() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none relative h-[320px] w-full select-none sm:h-[380px] lg:absolute lg:inset-y-0 lg:left-[18%] lg:right-0 lg:h-[calc(100%-82px)] lg:w-[82%]"
+      className="pointer-events-none relative h-[320px] w-full select-none sm:h-[380px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[74%]"
     >
       {/* Layer A: Cityscape Architectural Photo */}
       {layers.showCityscape && (
@@ -24,14 +24,14 @@ export function HeroVisualLayer() {
           <img
             src={layers.cityscapeImage}
             alt={layers.cityscapeAlt}
-            className="h-full w-full object-cover object-[center_top] contrast-[1.16] brightness-[0.97] saturate-[0.82]"
+            className="h-full w-full object-cover object-[center_32%] contrast-[1.16] brightness-[0.97] saturate-[0.82]"
           />
-          {/* Left-edge warm off-white fade so left hero text stays crisp while keeping buildings & rooftops clear */}
+          {/* Left-edge warm off-white fade so hero copy stays crisp while buildings & rooftops stay clear */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(90deg, var(--civora-bg-canvas) 0%, var(--civora-bg-canvas) 24%, rgba(245,244,240,0.88) 36%, rgba(245,244,240,0.2) 48%, rgba(245,244,240,0) 60%)',
+                'linear-gradient(90deg, var(--civora-bg-canvas) 0%, var(--civora-bg-canvas) 22%, rgba(245,244,240,0.88) 35%, rgba(245,244,240,0.22) 48%, rgba(245,244,240,0) 62%)',
             }}
           />
         </div>

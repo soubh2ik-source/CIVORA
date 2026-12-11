@@ -9,6 +9,7 @@ import {
   IssueUrgency,
 } from '../data/civicReports';
 import { useCivic } from '../context/CivicContext';
+import { useSectionWake } from '../hooks/useSectionWake';
 import { CategoryIcon } from '../components/CategoryIcon';
 
 const URGENCY_OPTIONS: IssueUrgency[] = ['Low', 'Medium', 'High', 'Critical'];
@@ -16,6 +17,8 @@ const URGENCY_OPTIONS: IssueUrgency[] = ['Low', 'Medium', 'High', 'Critical'];
 export function ReportPage() {
   const [searchParams] = useSearchParams();
   const { addReport } = useCivic();
+  const headerWake = useSectionWake<HTMLDivElement>();
+  const formWake = useSectionWake<HTMLFormElement>();
 
   const initialCat = searchParams.get('category') as IssueCategory | null;
   const validInitialCat = ISSUE_CATEGORIES.some((c) => c.name === initialCat)
@@ -79,7 +82,10 @@ export function ReportPage() {
   if (submitted) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:py-20">
-        <div className="rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-8 sm:p-10">
+        <div
+          data-wake="true"
+          className="wake-card rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-8 sm:p-10"
+        >
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--civora-bg-badge)] text-[var(--civora-green-accent)]">
             <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
           </div>
@@ -126,20 +132,36 @@ export function ReportPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
-      <div className="border-b border-[var(--civora-line-subtle)] pb-6">
-        <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--civora-green-accent)]">
+      <div
+        ref={headerWake.ref}
+        data-wake={headerWake.visible}
+        className="border-b border-[var(--civora-line-subtle)] pb-6"
+      >
+        <span className="wake-text inline-block text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--civora-green-accent)]">
           Citizen Issue Submission
         </span>
-        <h1 className="mt-2 text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--civora-ink-primary)] sm:text-[36px]">
+        <h1
+          style={{ transitionDelay: '60ms' }}
+          className="wake-text mt-2 text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--civora-ink-primary)] sm:text-[36px]"
+        >
           Report a Civic Problem in Your Area
         </h1>
-        <p className="mt-2 max-w-[var(--civora-measure-prose)] text-[15px] leading-[1.55] text-[var(--civora-ink-secondary)]">
+        <p
+          style={{ transitionDelay: '120ms' }}
+          className="wake-text mt-2 max-w-[var(--civora-measure-prose)] text-[15px] leading-[1.55] text-[var(--civora-ink-secondary)]"
+        >
           Whether streetlights are not working, electricity is arriving late, or roads need repair,
           submit exact location details so the right management crew can respond.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
+      <form
+        ref={formWake.ref}
+        data-wake={formWake.visible}
+        onSubmit={handleSubmit}
+        noValidate
+        className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3"
+      >
         {/* Left 2 Columns: Form Fields */}
         <div className="space-y-6 lg:col-span-2">
           {/* Category Picker */}
@@ -148,7 +170,7 @@ export function ReportPage() {
               1. Select Issue Category <span className="text-[var(--civora-status-urgent-text)]">*</span>
             </legend>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {ISSUE_CATEGORIES.map((item) => {
+              {ISSUE_CATEGORIES.map((item, index) => {
                 const selected = category === item.name;
                 return (
                   <button
@@ -156,14 +178,16 @@ export function ReportPage() {
                     type="button"
                     onClick={() => setCategory(item.name)}
                     aria-pressed={selected}
-                    className={`flex items-center gap-3 rounded-xl border p-3.5 text-left transition-colors ${
+                    style={{ transitionDelay: `${index * 45}ms` }}
+                    className={`wake-card flex items-center gap-3 rounded-xl border p-3.5 text-left ${
                       selected
                         ? 'border-[var(--civora-green-deep)] bg-[var(--civora-bg-badge)]/65'
                         : 'border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] hover:border-[var(--civora-green-accent)]/50'
                     }`}
                   >
                     <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+                      style={{ transitionDelay: `${40 + index * 45}ms` }}
+                      className={`wake-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
                         selected
                           ? 'bg-[var(--civora-green-deep)] text-white'
                           : 'bg-[var(--civora-bg-surface)] text-[var(--civora-green-accent)]'
@@ -186,7 +210,10 @@ export function ReportPage() {
           </fieldset>
 
           {/* Area & Street */}
-          <div className="rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-6 space-y-5">
+          <div
+            style={{ transitionDelay: '160ms' }}
+            className="wake-card rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-6 space-y-5"
+          >
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
                 <label
@@ -338,7 +365,10 @@ export function ReportPage() {
 
         {/* Right Summary Sidebar */}
         <aside className="space-y-4">
-          <div className="rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-surface)] p-6">
+          <div
+            style={{ transitionDelay: '180ms' }}
+            className="wake-card rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-surface)] p-6"
+          >
             <h2 className="text-[15px] font-semibold text-[var(--civora-ink-primary)]">
               Routing Summary
             </h2>

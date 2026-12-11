@@ -1,13 +1,20 @@
 import { Link } from 'react-router-dom';
 import { siteConfig } from '../config/siteConfig';
+import { useSectionWake } from '../hooks/useSectionWake';
 import { CivoraLogo } from './CivoraLogo';
 
 export function Footer() {
+  const footerWake = useSectionWake<HTMLElement>();
+
   return (
-    <footer className="border-t border-[var(--civora-line-hairline)] bg-[var(--civora-bg-canvas)]">
+    <footer
+      ref={footerWake.ref}
+      data-wake={footerWake.visible}
+      className="border-t border-[var(--civora-line-hairline)] bg-[var(--civora-bg-canvas)]"
+    >
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
-          <div className="md:col-span-2">
+          <div className="wake-text md:col-span-2">
             <CivoraLogo />
             <p className="mt-4 max-w-[44ch] text-[14px] leading-[1.6] text-[var(--civora-ink-secondary)]">
               {siteConfig.footer.summary}
@@ -20,7 +27,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div>
+          <div style={{ transitionDelay: '70ms' }} className="wake-text">
             <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--civora-ink-muted)]">
               Platform
             </h2>
@@ -38,7 +45,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div style={{ transitionDelay: '140ms' }} className="wake-text">
             <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--civora-ink-muted)]">
               City Support
             </h2>

@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { CITY_AREAS, IssueStatus } from '../data/civicReports';
 import { useCivic } from '../context/CivicContext';
+import { useSectionWake } from '../hooks/useSectionWake';
 import { StatusBadge, UrgencyBadge } from '../components/StatusBadge';
 
 const STATUS_OPTIONS: IssueStatus[] = ['Reported', 'Acknowledged', 'In Progress', 'Resolved'];
@@ -41,6 +42,11 @@ export function DashboardPage() {
   const [replyAuthor, setReplyAuthor] = useState('A. Coordinator');
   const [replyMessage, setReplyMessage] = useState('');
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
+
+  const headerWake = useSectionWake<HTMLDivElement>();
+  const kpiWake = useSectionWake<HTMLDivElement>();
+  const filtersWake = useSectionWake<HTMLDivElement>();
+  const workspaceWake = useSectionWake<HTMLDivElement>();
 
   useEffect(() => {
     setRole('management');
@@ -92,16 +98,26 @@ export function DashboardPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
       {/* Top Bar */}
-      <div className="flex flex-col justify-between gap-4 border-b border-[var(--civora-line-subtle)] pb-6 sm:flex-row sm:items-end">
+      <div
+        ref={headerWake.ref}
+        data-wake={headerWake.visible}
+        className="flex flex-col justify-between gap-4 border-b border-[var(--civora-line-subtle)] pb-6 sm:flex-row sm:items-end"
+      >
         <div>
-          <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--civora-green-accent)]">
+          <span className="wake-text inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--civora-green-accent)]">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             City Management Operations
           </span>
-          <h1 className="mt-2 text-[28px] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--civora-ink-primary)] sm:text-[34px]">
+          <h1
+            style={{ transitionDelay: '60ms' }}
+            className="wake-text mt-2 text-[28px] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--civora-ink-primary)] sm:text-[34px]"
+          >
             CIVORA Management Dashboard
           </h1>
-          <p className="mt-1.5 text-[14px] leading-[1.55] text-[var(--civora-ink-secondary)]">
+          <p
+            style={{ transitionDelay: '120ms' }}
+            className="wake-text mt-1.5 text-[14px] leading-[1.55] text-[var(--civora-ink-secondary)]"
+          >
             Triage incoming citizen reports, monitor area hotspots, assign repair crews, and post
             direct status replies.
           </p>
@@ -110,7 +126,8 @@ export function DashboardPage() {
         <button
           type="button"
           onClick={resetDemoData}
-          className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] px-4 py-2 text-[13px] font-medium text-[var(--civora-ink-secondary)] hover:border-[var(--civora-green-accent)] hover:text-[var(--civora-ink-primary)]"
+          style={{ transitionDelay: '140ms' }}
+          className="wake-text inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] px-4 py-2 text-[13px] font-medium text-[var(--civora-ink-secondary)] hover:border-[var(--civora-green-accent)] hover:text-[var(--civora-ink-primary)]"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Reset Demo Data</span>
@@ -118,8 +135,15 @@ export function DashboardPage() {
       </div>
 
       {/* KPI Metrics */}
-      <div className="mt-7 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-5">
+      <div
+        ref={kpiWake.ref}
+        data-wake={kpiWake.visible}
+        className="mt-7 grid grid-cols-2 gap-4 lg:grid-cols-4"
+      >
+        <div
+          style={{ transitionDelay: '0ms' }}
+          className="wake-card rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-5"
+        >
           <div className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--civora-ink-muted)]">
             Total Reports
           </div>
@@ -128,7 +152,10 @@ export function DashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-5">
+        <div
+          style={{ transitionDelay: '60ms' }}
+          className="wake-card rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-5"
+        >
           <div className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--civora-status-urgent-text)]">
             High / Critical Open
           </div>
@@ -137,7 +164,10 @@ export function DashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-5">
+        <div
+          style={{ transitionDelay: '120ms' }}
+          className="wake-card rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-5"
+        >
           <div className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--civora-status-progress-text)]">
             In Progress
           </div>
@@ -146,7 +176,10 @@ export function DashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-5">
+        <div
+          style={{ transitionDelay: '180ms' }}
+          className="wake-card rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-5"
+        >
           <div className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--civora-green-accent)]">
             Resolved
           </div>
@@ -157,12 +190,16 @@ export function DashboardPage() {
       </div>
 
       {/* Filters */}
-      <div className="mt-7 flex flex-wrap items-center gap-3">
+      <div
+        ref={filtersWake.ref}
+        data-wake={filtersWake.visible}
+        className="mt-7 flex flex-wrap items-center gap-3"
+      >
         <select
           aria-label="Filter dashboard by area"
           value={areaFilter}
           onChange={(e) => setAreaFilter(e.target.value)}
-          className="min-h-[40px] rounded-lg border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] px-3.5 text-[13px] font-medium text-[var(--civora-ink-primary)]"
+          className="wake-text min-h-[40px] rounded-lg border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] px-3.5 text-[13px] font-medium text-[var(--civora-ink-primary)]"
         >
           <option value="All">All City Areas</option>
           {CITY_AREAS.map((area) => (
@@ -176,7 +213,8 @@ export function DashboardPage() {
           aria-label="Filter dashboard by status"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value as 'All' | IssueStatus)}
-          className="min-h-[40px] rounded-lg border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] px-3.5 text-[13px] font-medium text-[var(--civora-ink-primary)]"
+          style={{ transitionDelay: '60ms' }}
+          className="wake-text min-h-[40px] rounded-lg border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] px-3.5 text-[13px] font-medium text-[var(--civora-ink-primary)]"
         >
           <option value="All">All Statuses</option>
           {STATUS_OPTIONS.map((st) => (
@@ -198,9 +236,16 @@ export function DashboardPage() {
       </div>
 
       {/* Main Split: Triage Table (left) + Selected Report Inspector (right) */}
-      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div
+        ref={workspaceWake.ref}
+        data-wake={workspaceWake.visible}
+        className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12"
+      >
         {/* Queue Table */}
-        <div className="overflow-hidden rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] lg:col-span-7">
+        <div
+          style={{ transitionDelay: '60ms' }}
+          className="wake-card overflow-hidden rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] lg:col-span-7"
+        >
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-[13.5px] leading-[1.4]">
               <thead>
@@ -260,7 +305,8 @@ export function DashboardPage() {
           {selectedReport ? (
             <form
               onSubmit={handleSaveTicket}
-              className="rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-6"
+              style={{ transitionDelay: '140ms' }}
+              className="wake-card rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-6"
             >
               <div className="flex items-center justify-between gap-2 border-b border-[var(--civora-line-subtle)] pb-4">
                 <div>

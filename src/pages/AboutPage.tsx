@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Building2, CheckCircle2, Clock, ShieldCheck } from 'lucide-react';
+import { useSectionWake } from '../hooks/useSectionWake';
 
 const SLA_ROWS = [
   {
@@ -35,68 +36,98 @@ const SLA_ROWS = [
 ];
 
 export function AboutPage() {
+  const heroWake = useSectionWake<HTMLDivElement>();
+  const slaWake = useSectionWake<HTMLElement>();
+  const ctaWake = useSectionWake<HTMLDivElement>();
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
-      <div className="max-w-3xl border-b border-[var(--civora-line-subtle)] pb-8">
-        <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--civora-green-accent)]">
-          About CIVORA
-        </span>
-        <h1 className="mt-2 text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--civora-ink-primary)] sm:text-[40px]">
-          Direct Civic Accountability Between Residents and Management
-        </h1>
-        <p className="mt-4 max-w-[var(--civora-measure-prose)] text-[16px] leading-[1.6] text-[var(--civora-ink-secondary)]">
-          CIVORA was designed around a straightforward idea: when streetlights fail or electricity
-          arrives late in a neighborhood, residents should have a direct, transparent line to the
-          municipal management team—and everyone in that area should be able to see progress.
-        </p>
-      </div>
-
-      {/* Pillars */}
-      <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-        <div className="rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-6">
-          <Building2 className="h-6 w-6 text-[var(--civora-green-accent)]" aria-hidden="true" />
-          <h2 className="mt-4 text-[18px] font-semibold text-[var(--civora-ink-primary)]">
-            Area-First Grouping
-          </h2>
-          <p className="mt-2 text-[14px] leading-[1.6] text-[var(--civora-ink-secondary)]">
-            Every ticket is tied to a specific ward and street, helping city teams spot recurring
-            grid, lighting, and water bottlenecks across neighborhoods.
+      <div
+        ref={heroWake.ref}
+        data-wake={heroWake.visible}
+      >
+        <div className="max-w-3xl border-b border-[var(--civora-line-subtle)] pb-8">
+          <span className="wake-text inline-block text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--civora-green-accent)]">
+            About CIVORA
+          </span>
+          <h1
+            style={{ transitionDelay: '60ms' }}
+            className="wake-text mt-2 text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--civora-ink-primary)] sm:text-[40px]"
+          >
+            Direct Civic Accountability Between Residents and Management
+          </h1>
+          <p
+            style={{ transitionDelay: '120ms' }}
+            className="wake-text mt-4 max-w-[var(--civora-measure-prose)] text-[16px] leading-[1.6] text-[var(--civora-ink-secondary)]"
+          >
+            CIVORA was designed around a straightforward idea: when streetlights fail or electricity
+            arrives late in a neighborhood, residents should have a direct, transparent line to the
+            municipal management team—and everyone in that area should be able to see progress.
           </p>
         </div>
 
-        <div className="rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-6">
-          <Clock className="h-6 w-6 text-[var(--civora-green-accent)]" aria-hidden="true" />
-          <h2 className="mt-4 text-[18px] font-semibold text-[var(--civora-ink-primary)]">
-            Clear Response Targets
-          </h2>
-          <p className="mt-2 text-[14px] leading-[1.6] text-[var(--civora-ink-secondary)]">
-            Instead of black-box complaint forms, every status change and crew assignment is logged
-            with timestamps and estimated repair windows.
-          </p>
-        </div>
+        {/* Pillars */}
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div
+            style={{ transitionDelay: '120ms' }}
+            className="wake-card rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-6"
+          >
+            <Building2 className="wake-icon h-6 w-6 text-[var(--civora-green-accent)]" aria-hidden="true" />
+            <h2 className="mt-4 text-[18px] font-semibold text-[var(--civora-ink-primary)]">
+              Area-First Grouping
+            </h2>
+            <p className="mt-2 text-[14px] leading-[1.6] text-[var(--civora-ink-secondary)]">
+              Every ticket is tied to a specific ward and street, helping city teams spot recurring
+              grid, lighting, and water bottlenecks across neighborhoods.
+            </p>
+          </div>
 
-        <div className="rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-6">
-          <ShieldCheck className="h-6 w-6 text-[var(--civora-green-accent)]" aria-hidden="true" />
-          <h2 className="mt-4 text-[18px] font-semibold text-[var(--civora-ink-primary)]">
-            Verified Closure
-          </h2>
-          <p className="mt-2 text-[14px] leading-[1.6] text-[var(--civora-ink-secondary)]">
-            Management teams post official repair notes when closing a ticket so residents know
-            precisely what was fixed.
-          </p>
+          <div
+            style={{ transitionDelay: '190ms' }}
+            className="wake-card rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-6"
+          >
+            <Clock className="wake-icon h-6 w-6 text-[var(--civora-green-accent)]" aria-hidden="true" />
+            <h2 className="mt-4 text-[18px] font-semibold text-[var(--civora-ink-primary)]">
+              Clear Response Targets
+            </h2>
+            <p className="mt-2 text-[14px] leading-[1.6] text-[var(--civora-ink-secondary)]">
+              Instead of black-box complaint forms, every status change and crew assignment is logged
+              with timestamps and estimated repair windows.
+            </p>
+          </div>
+
+          <div
+            style={{ transitionDelay: '260ms' }}
+            className="wake-card rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-6"
+          >
+            <ShieldCheck className="wake-icon h-6 w-6 text-[var(--civora-green-accent)]" aria-hidden="true" />
+            <h2 className="mt-4 text-[18px] font-semibold text-[var(--civora-ink-primary)]">
+              Verified Closure
+            </h2>
+            <p className="mt-2 text-[14px] leading-[1.6] text-[var(--civora-ink-secondary)]">
+              Management teams post official repair notes when closing a ticket so residents know
+              precisely what was fixed.
+            </p>
+          </div>
         </div>
       </div>
 
       {/* SLA Table */}
-      <section className="mt-14">
-        <h2 className="text-[22px] font-bold tracking-[-0.01em] text-[var(--civora-ink-primary)]">
+      <section ref={slaWake.ref} data-wake={slaWake.visible} className="mt-14">
+        <h2 className="wake-text text-[22px] font-bold tracking-[-0.01em] text-[var(--civora-ink-primary)]">
           Municipal Response Benchmarks
         </h2>
-        <p className="mt-1 text-[14px] text-[var(--civora-ink-secondary)]">
+        <p
+          style={{ transitionDelay: '60ms' }}
+          className="wake-text mt-1 text-[14px] text-[var(--civora-ink-secondary)]"
+        >
           Target acknowledgement and resolution timelines shared across supported municipalities.
         </p>
 
-        <div className="mt-5 overflow-x-auto rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)]">
+        <div
+          style={{ transitionDelay: '120ms' }}
+          className="wake-card mt-5 overflow-x-auto rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)]"
+        >
           <table className="w-full border-collapse text-left text-[14px]">
             <thead>
               <tr className="border-b border-[var(--civora-line-hairline)] bg-[var(--civora-bg-surface)] text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--civora-ink-muted)]">
@@ -126,7 +157,11 @@ export function AboutPage() {
         </div>
       </section>
 
-      <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-surface)] p-6">
+      <div
+        ref={ctaWake.ref}
+        data-wake={ctaWake.visible}
+        className="wake-card mt-12 flex flex-wrap items-center justify-between gap-4 rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-surface)] p-6"
+      >
         <div className="flex items-center gap-3">
           <CheckCircle2 className="h-5 w-5 text-[var(--civora-green-accent)]" aria-hidden="true" />
           <span className="text-[15px] font-medium text-[var(--civora-ink-primary)]">

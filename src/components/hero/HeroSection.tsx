@@ -7,10 +7,9 @@ import { HeroVisualLayer } from './HeroVisualLayer';
 import { StatsStrip } from './StatsStrip';
 
 /**
- * Hero Section — Faithful to the uploaded CIVORA mockup.
- * Composed of independently editable layers:
- * - Left Content Layer (Badge, Display Title, Subhead, Description, Dual CTAs)
- * - Right Visual Layer (Cityscape photo, optional Arc overlay & Floating pin)
+ * Hero Section — Structured to match the original CIVORA Hero layout:
+ * - Left Content Layer (Display Title, Subhead, Description, Dual CTAs)
+ * - Right Visual Layer (Cityscape anchored cleanly above StatsStrip)
  * - Bottom Stats Strip Layer
  */
 export function HeroSection() {
@@ -22,15 +21,10 @@ export function HeroSection() {
       aria-label="CIVORA Hero"
       className="relative overflow-hidden border-b border-[var(--civora-line-subtle)] bg-[var(--civora-bg-canvas)]"
     >
-      {/* Full-bleed desktop visual layer (positioned behind content) */}
-      <div className="hidden lg:block">
-        <HeroVisualLayer />
-      </div>
-
       {/* Main Hero Canvas */}
-      <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-10 sm:px-6 sm:pt-14 lg:min-h-[540px] lg:px-10 lg:pb-16 lg:pt-16">
+      <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-10 sm:px-6 sm:pt-12 lg:flex lg:min-h-[490px] lg:items-center lg:px-10 lg:py-14">
         {/* Layer Group: Left Content */}
-        <div data-layer="hero-content" className="relative z-10 max-w-[540px]">
+        <div data-layer="hero-content" className="relative z-10 max-w-[530px]">
           {/* Display Title */}
           <h1
             style={{ animationDelay: '60ms' }}
@@ -84,8 +78,8 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Mobile/Tablet Visual Composite */}
-        <div className="mt-8 lg:hidden">
+        {/* Right Visual Composite */}
+        <div className="mt-8 lg:mt-0">
           <HeroVisualLayer />
         </div>
       </div>
