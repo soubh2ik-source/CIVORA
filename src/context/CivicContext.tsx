@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import {
   CivicReport,
   INITIAL_REPORTS,
@@ -6,6 +6,14 @@ import {
   IssueStatus,
   IssueUrgency,
 } from '../data/civicReports';
+import {
+  fetchCivicReports,
+  insertCivicReport,
+  insertManagementUpdate,
+  saveReportStatus,
+  saveReportUpvotes,
+  supabase,
+} from '../supabase';
 
 interface NewReportInput {
   title: string;
@@ -40,8 +48,18 @@ const ROLE_KEY = 'civora_role_v1';
 
 const CivicContext = createContext<CivicContextValue | null>(null);
 
+function computeNextTicketId(reports: CivicReport[]): string {
+  const maxNum = reports.reduce((max, item) => {
+    const match = item.id.match(/(\d+)$/);
+    const num = match ? Number(match[1]) : 0;
+    return num > max ? num : max;
+  }, 2048);
+  return `CIV-${maxNum + 1}`;
+}
+
 export function CivicProvider({ children }: { children: React.ReactNode }) {
   const [reports, setReports] = useState<CivicReport[]>(() => {
+    if (supabase) return INITIAL_REPORTS;
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
@@ -72,7 +90,19 @@ export function CivicProvider({ children }: { children: React.ReactNode }) {
     }
   });
 
+  const fetchReportsFromSupabase = useCallback(async () => {
+    const mapped = await fetchCivicReports();
+    if (mapped && mapped.length > 0) {
+      setReports(mapped);
+    }
+  }, []);
+
   useEffect(() => {
+    void fetchReportsFromSupabase();
+  }, [fetchReportsFromSupabase]);
+
+  useEffect(() => {
+    if (supabase) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
     } catch {
@@ -96,92 +126,129 @@ export function CivicProvider({ children }: { children: React.ReactNode }) {
     }
   }, [role]);
 
-  const addReport = (input: NewReportInput): CivicReport => {
-    const nextNum = 2049 + reports.length;
-    const newReport: CivicReport = {
-      id: `CIV-${nextNum}`,
-      title: input.title.trim(),
-      category: input.category,
-      area: input.area,
-      street: input.street.trim(),
-      description: input.description.trim(),
-      status: 'Reported',
-      urgency: input.urgency,
-      reportedBy: input.reportedBy.trim() || 'Civic Resident',
-      createdAt: 'Just now',
-      upvotes: 1,
-      assignedTeam: 'Pending Triage',
-      updates: [],
-    };
-    setReports((prev) => [newReport, ...prev]);
-    return newReport;
-  };
+  const addReport = useCallback(
+    (input: NewReportInput): CivicReport => {
+      const id = computeNextTicketId(reports);
+      const reportedBy = input.reportedBy.trim() || 'Civic Resident';
+      const newReport: CivicReport = {
+        id,
+        title: input.title.trim(),
+        category: input.category,
+        area: input.area,
+        street: input.street.trim(),
+        description: input.description.trim(),
+        status: 'Reported',
+        urgency: input.urgency,
+        reportedBy,
+        createdAt: 'Just now',
+        upvotes: 1,
+        assignedTeam: 'Pending Triage',
+        updates: [],
+      };
 
-  const toggleUpvote = (id: string) => {
-    const already = upvotedIds.includes(id);
-    setUpvotedIds((prev) => (already ? prev.filter((item) => item !== id) : [...prev, id]));
-    setReports((prev) =>
-      prev.map((report) =>
-        report.id === id
-          ? { ...report, upvotes: Math.max(0, report.upvotes + (already ? -1 : 1)) }
-          : report
-      )
-    );
-  };
+      setReports((prev) => [newReport, ...prev]);
+      void insertCivicReport(newReport);
 
-  const updateReportStatus = (
-    id: string,
-    status: IssueStatus,
-    assignedTeam?: string,
-    eta?: string
-  ) => {
-    setReports((prev) =>
-      prev.map((report) =>
-        report.id === id
-          ? {
-              ...report,
-              status,
-              assignedTeam: assignedTeam !== undefined ? assignedTeam : report.assignedTeam,
-              eta: eta !== undefined ? eta : report.eta,
-            }
-          : report
-      )
-    );
-  };
+      return newReport;
+    },
+    [reports]
+  );
 
-  const addManagementReply = (
-    id: string,
-    author: string,
-    roleLabel: string,
-    message: string
-  ) => {
-    const trimmed = message.trim();
-    if (!trimmed) return;
-    setReports((prev) =>
-      prev.map((report) =>
-        report.id === id
-          ? {
-              ...report,
-              updates: [
-                ...report.updates,
-                {
-                  id: `u-${Date.now()}`,
-                  author: author.trim() || 'City Operations',
-                  role: roleLabel.trim() || 'Management Team',
-                  message: trimmed,
-                  timestamp: 'Just now',
-                },
-              ],
-            }
-          : report
-      )
-    );
-  };
+  const toggleUpvote = useCallback(
+    (id: string) => {
+      const already = upvotedIds.includes(id);
+      const target = reports.find((r) => r.id === id);
+      const nextUpvotes = Math.max(0, (target?.upvotes ?? 1) + (already ? -1 : 1));
 
-  const resetDemoData = () => {
+      setUpvotedIds((prev) => (already ? prev.filter((item) => item !== id) : [...prev, id]));
+      setReports((prev) =>
+        prev.map((report) =>
+          report.id === id ? { ...report, upvotes: nextUpvotes } : report
+        )
+      );
+
+      void saveReportUpvotes(id, nextUpvotes);
+    },
+    [reports, upvotedIds]
+  );
+
+  const updateReportStatus = useCallback(
+    (id: string, status: IssueStatus, assignedTeam?: string, eta?: string) => {
+      const existing = reports.find((r) => r.id === id);
+      const nextTeam = assignedTeam !== undefined ? assignedTeam : existing?.assignedTeam ?? 'Pending Triage';
+      const nextEta = eta !== undefined ? eta : existing?.eta;
+
+      setReports((prev) =>
+        prev.map((report) =>
+          report.id === id
+            ? {
+                ...report,
+                status,
+                assignedTeam: nextTeam,
+                eta: nextEta,
+              }
+            : report
+        )
+      );
+
+      void saveReportStatus(id, status, nextTeam, nextEta);
+    },
+    [reports]
+  );
+
+  const addManagementReply = useCallback(
+    (id: string, author: string, roleLabel: string, message: string) => {
+      const trimmed = message.trim();
+      if (!trimmed) return;
+      const cleanAuthor = author.trim() || 'City Operations';
+      const cleanRole = roleLabel.trim() || 'Management Team';
+      const tempId = `u-${Date.now()}`;
+
+      setReports((prev) =>
+        prev.map((report) =>
+          report.id === id
+            ? {
+                ...report,
+                updates: [
+                  ...report.updates,
+                  {
+                    id: tempId,
+                    author: cleanAuthor,
+                    role: cleanRole,
+                    message: trimmed,
+                    timestamp: 'Just now',
+                  },
+                ],
+              }
+            : report
+        )
+      );
+
+      void insertManagementUpdate(id, cleanAuthor, cleanRole, trimmed).then((saved) => {
+        if (!saved) return;
+        setReports((prev) =>
+          prev.map((report) =>
+            report.id === id
+              ? {
+                  ...report,
+                  updates: report.updates.map((u) => (u.id === tempId ? saved : u)),
+                }
+              : report
+          )
+        );
+      });
+    },
+    []
+  );
+
+  const resetDemoData = useCallback(() => {
+    if (supabase) {
+      void fetchReportsFromSupabase();
+      return;
+    }
     setReports(INITIAL_REPORTS);
     setUpvotedIds([]);
-  };
+  }, [fetchReportsFromSupabase]);
 
   const value = useMemo<CivicContextValue>(
     () => ({
@@ -195,7 +262,16 @@ export function CivicProvider({ children }: { children: React.ReactNode }) {
       addManagementReply,
       resetDemoData,
     }),
-    [reports, upvotedIds, role]
+    [
+      reports,
+      upvotedIds,
+      role,
+      addReport,
+      toggleUpvote,
+      updateReportStatus,
+      addManagementReply,
+      resetDemoData,
+    ]
   );
 
   return <CivicContext.Provider value={value}>{children}</CivicContext.Provider>;

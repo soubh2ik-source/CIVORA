@@ -2,8 +2,12 @@ import { FormEvent, useState } from 'react';
 import { CheckCircle2, Mail, Phone, Send } from 'lucide-react';
 import { CITY_AREAS, ISSUE_CATEGORIES } from '../data/civicReports';
 import { siteConfig } from '../config/siteConfig';
+import { submitContactMessage } from '../supabase';
+import { useSectionWake } from '../hooks/useSectionWake';
 
 export function ContactPage() {
+  const headerWake = useSectionWake<HTMLDivElement>();
+  const contentWake = useSectionWake<HTMLDivElement>();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [area, setArea] = useState<string>(CITY_AREAS[0]);
@@ -11,33 +15,67 @@ export function ContactPage() {
   const [ticketId, setTicketId] = useState('');
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
+    setSubmitError(null);
+    setSubmitting(true);
+
+    const result = await submitContactMessage({
+      name,
+      email,
+      area,
+      department,
+      ticketId,
+      message,
+    });
+    if (!result.ok) {
+      setSubmitting(false);
+      setSubmitError('Unable to send message right now. Please try again.');
+      return;
+    }
+
+    setSubmitting(false);
     setSent(true);
   };
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
-      <div className="border-b border-[var(--civora-line-subtle)] pb-6">
-        <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--civora-green-accent)]">
+      <div
+        ref={headerWake.ref}
+        data-wake={headerWake.visible}
+        className="border-b border-[var(--civora-line-subtle)] pb-6"
+      >
+        <span className="wake-text inline-block text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--civora-green-accent)]">
           Citizen–Management Helpdesk
         </span>
-        <h1 className="mt-2 text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--civora-ink-primary)] sm:text-[36px]">
+        <h1
+          style={{ transitionDelay: '60ms' }}
+          className="wake-text mt-2 text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--civora-ink-primary)] sm:text-[36px]"
+        >
           Contact the City Management Team
         </h1>
-        <p className="mt-2 max-w-[var(--civora-measure-prose)] text-[15px] leading-[1.55] text-[var(--civora-ink-secondary)]">
+        <p
+          style={{ transitionDelay: '120ms' }}
+          className="wake-text mt-2 max-w-[var(--civora-measure-prose)] text-[15px] leading-[1.55] text-[var(--civora-ink-secondary)]"
+        >
           Reach out directly to follow up on an existing ticket, escalate prolonged outages in your
           area, or coordinate with a municipal department.
         </p>
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
+      <div
+        ref={contentWake.ref}
+        data-wake={contentWake.visible}
+        className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3"
+      >
         {/* Direct Contact Form */}
         <div className="lg:col-span-2">
           {sent ? (
-            <div className="rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-8">
+            <div className="wake-card rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-8">
               <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--civora-bg-badge)] text-[var(--civora-green-accent)]">
                 <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
               </div>
@@ -63,7 +101,7 @@ export function ContactPage() {
           ) : (
             <form
               onSubmit={handleSubmit}
-              className="space-y-5 rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-6 sm:p-8"
+              className="wake-card space-y-5 rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-6 sm:p-8"
             >
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
@@ -183,12 +221,19 @@ export function ContactPage() {
                 />
               </div>
 
+              {submitError && (
+                <p role="alert" className="text-[13px] text-[var(--civora-status-urgent-text)]">
+                  {submitError}
+                </p>
+              )}
+
               <button
                 type="submit"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[var(--civora-green-deep)] px-6 py-3 text-[14px] font-medium text-white hover:bg-[var(--civora-green-deep-hover)]"
+                disabled={submitting}
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[var(--civora-green-deep)] px-6 py-3 text-[14px] font-medium text-white hover:bg-[var(--civora-green-deep-hover)] disabled:opacity-60"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
-                <span>Send to Management</span>
+                <span>{submitting ? 'Sending...' : 'Send to Management'}</span>
               </button>
             </form>
           )}
@@ -196,7 +241,10 @@ export function ContactPage() {
 
         {/* Direct Directory */}
         <aside className="space-y-4">
-          <div className="rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-6">
+          <div
+            style={{ transitionDelay: '80ms' }}
+            className="wake-card rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-white)] p-6"
+          >
             <h2 className="text-[16px] font-semibold text-[var(--civora-ink-primary)]">
               24/7 Civic Helpline
             </h2>
@@ -216,7 +264,10 @@ export function ContactPage() {
             </div>
           </div>
 
-          <div className="rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-surface)] p-6">
+          <div
+            style={{ transitionDelay: '150ms' }}
+            className="wake-card rounded-[var(--civora-radius-card)] border border-[var(--civora-line-hairline)] bg-[var(--civora-bg-surface)] p-6"
+          >
             <h2 className="text-[15px] font-semibold text-[var(--civora-ink-primary)]">
               Department Desks
             </h2>
