@@ -1,0 +1,119 @@
+<svg width="920" height="366" viewBox="0 0 920 366" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CIVORA PostgreSQL Database Entity Relationship Diagram">
+  <rect x="0.5" y="0.5" width="919" height="365" rx="16" fill="#F5F4F0" stroke="#D8DFDB" />
+  <text x="28" y="34" fill="#2D6A4F" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.1">POSTGRESQL DATABASE SCHEMA (SUPABASE)</text>
+
+  <!-- Table 1: public.civic_reports -->
+  <rect x="24" y="54" width="276" height="288" rx="10" fill="#FFFFFF" stroke="#D8DFDB" />
+  <path d="M24 64C24 58.4772 28.4772 54 34 54H290C295.523 54 300 58.4772 300 64V90H24V64Z" fill="#132920" />
+  <text x="40" y="77" fill="#FFFFFF" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" font-weight="700">public.civic_reports</text>
+
+  <text x="40" y="112" fill="#2D6A4F" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700">PK  id</text>
+  <text x="284" y="112" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">text</text>
+  <line x1="36" y1="120" x2="288" y2="120" stroke="#EEF1EE" />
+
+  <text x="40" y="136" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    title</text>
+  <text x="284" y="136" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">text</text>
+
+  <text x="40" y="155" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    category</text>
+  <text x="284" y="155" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">text</text>
+
+  <text x="40" y="174" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    area</text>
+  <text x="284" y="174" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">text</text>
+
+  <text x="40" y="193" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    street</text>
+  <text x="284" y="193" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">text</text>
+
+  <text x="40" y="212" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    description</text>
+  <text x="284" y="212" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">text</text>
+
+  <text x="40" y="231" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    status</text>
+  <text x="284" y="231" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">text</text>
+
+  <text x="40" y="250" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    urgency</text>
+  <text x="284" y="250" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">text</text>
+
+  <text x="40" y="269" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    reported_by</text>
+  <text x="284" y="269" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">text</text>
+
+  <text x="40" y="288" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    upvotes</text>
+  <text x="284" y="288" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">integer</text>
+
+  <text x="40" y="307" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    assigned_team / eta</text>
+  <text x="284" y="307" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">text</text>
+
+  <text x="40" y="326" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    created_at</text>
+  <text x="284" y="326" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">timestamptz</text>
+
+  <!-- Relationship connector: civic_reports (1) -> management_updates (N) -->
+  <path d="M300 108H332V131H356" stroke="#2D6A4F" stroke-width="1.8" fill="none" />
+  <!-- 1-bar near civic_reports -->
+  <line x1="308" y1="102" x2="308" y2="114" stroke="#2D6A4F" stroke-width="1.8" />
+  <!-- Crow's foot near management_updates -->
+  <line x1="346" y1="131" x2="356" y2="125" stroke="#2D6A4F" stroke-width="1.6" />
+  <line x1="346" y1="131" x2="356" y2="137" stroke="#2D6A4F" stroke-width="1.6" />
+  <rect x="303" y="146" width="48" height="32" rx="6" fill="#E6ECE8" />
+  <text x="327" y="160" text-anchor="middle" fill="#2D6A4F" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700">1 to N</text>
+  <text x="327" y="172" text-anchor="middle" fill="#2D6A4F" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.5">CASCADE</text>
+
+  <!-- Table 2: public.management_updates -->
+  <rect x="356" y="54" width="268" height="196" rx="10" fill="#FFFFFF" stroke="#2D6A4F" stroke-width="1.4" />
+  <path d="M356 64C356 58.4772 360.477 54 366 54H614C619.523 54 624 58.4772 624 64V90H356V64Z" fill="#2D6A4F" />
+  <text x="372" y="77" fill="#FFFFFF" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" font-weight="700">public.management_updates</text>
+
+  <text x="372" y="112" fill="#2D6A4F" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700">PK  id</text>
+  <text x="608" y="112" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">uuid</text>
+
+  <text x="372" y="134" fill="#2D6A4F" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700">FK  report_id</text>
+  <text x="608" y="134" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">text</text>
+  <line x1="368" y1="143" x2="612" y2="143" stroke="#EEF1EE" />
+
+  <text x="372" y="162" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    author</text>
+  <text x="608" y="162" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">text</text>
+
+  <text x="372" y="182" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    role</text>
+  <text x="608" y="182" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">text</text>
+
+  <text x="372" y="202" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    message</text>
+  <text x="608" y="202" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">text</text>
+
+  <text x="372" y="222" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    created_at</text>
+  <text x="608" y="222" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">timestamptz</text>
+
+  <!-- RLS Info Card under Table 2 -->
+  <rect x="356" y="266" width="268" height="76" rx="10" fill="#E6ECE8" stroke="#C5D4CC" />
+  <text x="372" y="290" fill="#132920" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Row Level Security (RLS)</text>
+  <text x="372" y="309" fill="#2D6A4F" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Enabled on all 3 public tables</text>
+  <text x="372" y="326" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5">Defined in supabase/schema.sql</text>
+
+  <!-- Table 3: public.contact_messages -->
+  <rect x="652" y="54" width="244" height="244" rx="10" fill="#FFFFFF" stroke="#D8DFDB" />
+  <path d="M652 64C652 58.4772 656.477 54 662 54H886C891.523 54 896 58.4772 896 64V90H652V64Z" fill="#132920" />
+  <text x="668" y="77" fill="#FFFFFF" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" font-weight="700">public.contact_messages</text>
+
+  <text x="668" y="112" fill="#2D6A4F" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700">PK  id</text>
+  <text x="880" y="112" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">uuid</text>
+  <line x1="664" y1="120" x2="884" y2="120" stroke="#EEF1EE" />
+
+  <text x="668" y="138" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    name</text>
+  <text x="880" y="138" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">text</text>
+
+  <text x="668" y="158" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    email</text>
+  <text x="880" y="158" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">text</text>
+
+  <text x="668" y="178" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    area</text>
+  <text x="880" y="178" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">text</text>
+
+  <text x="668" y="198" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    department</text>
+  <text x="880" y="198" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">text</text>
+
+  <text x="668" y="218" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    ticket_id</text>
+  <text x="880" y="218" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">text (nullable)</text>
+
+  <text x="668" y="238" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    message</text>
+  <text x="880" y="238" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">text</text>
+
+  <text x="668" y="258" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">    created_at</text>
+  <text x="880" y="258" text-anchor="end" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">timestamptz</text>
+
+  <text x="668" y="284" fill="#5A6B63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Stores helpdesk inquiries from /contact</text>
+</svg>

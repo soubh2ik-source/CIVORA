@@ -1,0 +1,103 @@
+<svg width="920" height="392" viewBox="0 0 920 392" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CIVORA System Architecture and Data Flow Diagram">
+  <defs>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0.5 0.5L7.5 4L0.5 7.5V0.5Z" fill="#2D6A4F" />
+    </marker>
+    <marker id="arrowMuted" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0.5 0.5L7.5 4L0.5 7.5V0.5Z" fill="#7A8A82" />
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="919" height="391" rx="16" fill="#F5F4F0" stroke="#D8DFDB" />
+  <text x="28" y="34" fill="#2D6A4F" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.1">SYSTEM ARCHITECTURE &amp; DATA FLOW</text>
+
+  <!-- Column 1: Frontend Client -->
+  <rect x="24" y="52" width="256" height="316" rx="12" fill="#FFFFFF" stroke="#D8DFDB" />
+  <text x="42" y="78" fill="#132920" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Frontend Client (src/)</text>
+
+  <!-- Node: Pages -->
+  <rect x="40" y="96" width="224" height="72" rx="8" fill="#F9FAF8" stroke="#D8DFDB" />
+  <text x="54" y="118" fill="#132920" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">React Pages (7 Routes)</text>
+  <text x="54" y="135" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5">/  /report  /track  /dashboard</text>
+  <text x="54" y="151" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5">/contact  /about  /get-started</text>
+
+  <!-- Node: CivicContext -->
+  <rect x="40" y="196" width="224" height="66" rx="8" fill="#E6ECE8" stroke="#2D6A4F" />
+  <text x="54" y="219" fill="#132920" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">CivicContext Provider</text>
+  <text x="54" y="236" fill="#2D6A4F" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Optimistic UI state &amp; actions</text>
+  <text x="54" y="250" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">src/context/CivicContext.tsx</text>
+
+  <!-- Node: localStorage Fallback -->
+  <rect x="40" y="290" width="224" height="60" rx="8" fill="#FFFFFF" stroke="#9AA8A1" stroke-dasharray="4 3" />
+  <text x="54" y="313" fill="#132920" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">localStorage Fallback</text>
+  <text x="54" y="331" fill="#5A6B63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Active when .env.local is unset</text>
+
+  <!-- Arrow: Pages -> CivicContext -->
+  <line x1="152" y1="168" x2="152" y2="192" stroke="#2D6A4F" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+  <!-- Arrow: CivicContext -.-> localStorage -->
+  <line x1="152" y1="262" x2="152" y2="286" stroke="#7A8A82" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowMuted)" />
+
+  <!-- Column 2: Dedicated Database Layer -->
+  <rect x="332" y="52" width="240" height="316" rx="12" fill="#FFFFFF" stroke="#2D6A4F" stroke-width="1.4" />
+  <text x="350" y="78" fill="#2D6A4F" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Database Layer (src/supabase/)</text>
+
+  <!-- Node: client.ts -->
+  <rect x="348" y="96" width="208" height="64" rx="8" fill="#F9FAF8" stroke="#D8DFDB" />
+  <text x="362" y="118" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700">client.ts</text>
+  <text x="362" y="135" fill="#5A6B63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Reads VITE_SUPABASE_URL</text>
+  <text x="362" y="149" fill="#5A6B63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">&amp; VITE_SUPABASE_ANON_KEY</text>
+
+  <!-- Node: reportsDb.ts -->
+  <rect x="348" y="180" width="208" height="86" rx="8" fill="#F9FAF8" stroke="#D8DFDB" />
+  <text x="362" y="202" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700">reportsDb.ts + types.ts</text>
+  <text x="362" y="220" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5">fetchCivicReports()</text>
+  <text x="362" y="235" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5">insertCivicReport()</text>
+  <text x="362" y="250" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5">saveUpvotes / Status / Reply</text>
+
+  <!-- Node: contactDb.ts -->
+  <rect x="348" y="286" width="208" height="64" rx="8" fill="#F9FAF8" stroke="#D8DFDB" />
+  <text x="362" y="308" fill="#132920" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700">contactDb.ts</text>
+  <text x="362" y="326" fill="#5A6B63" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5">submitContactMessage()</text>
+  <text x="362" y="340" fill="#5A6B63" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Exported via index.ts</text>
+
+  <!-- Connector: CivicContext -> reportsDb.ts -->
+  <line x1="264" y1="229" x2="344" y2="229" stroke="#2D6A4F" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+
+  <!-- Connector: ContactPage -> contactDb.ts routed neatly around left gutter -->
+  <path d="M264 132H296V318H344" stroke="#2D6A4F" stroke-width="1.6" fill="none" marker-end="url(#arrowGreen)" />
+  <rect x="275" y="256" width="46" height="16" rx="4" fill="#E6ECE8" />
+  <text x="298" y="267" text-anchor="middle" fill="#2D6A4F" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700">Contact</text>
+
+  <!-- Column 3: Supabase Backend & Database -->
+  <rect x="624" y="52" width="272" height="316" rx="12" fill="#132920" />
+  <text x="642" y="78" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Supabase Backend &amp; PostgreSQL</text>
+
+  <!-- Node: PostgREST + RLS -->
+  <rect x="640" y="96" width="240" height="54" rx="8" fill="#2D6A4F" />
+  <text x="654" y="118" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">PostgREST HTTPS API + RLS</text>
+  <text x="654" y="135" fill="#DFF2E6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Row Level Security policy checks</text>
+
+  <!-- Table 1 -->
+  <rect x="640" y="172" width="240" height="52" rx="8" fill="#1B362A" stroke="#36624D" />
+  <text x="654" y="194" fill="#FFFFFF" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700">public.civic_reports</text>
+  <text x="654" y="211" fill="#B6C9BF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Reports, urgency, status, upvotes</text>
+
+  <!-- Table 2 -->
+  <rect x="640" y="236" width="240" height="52" rx="8" fill="#1B362A" stroke="#36624D" />
+  <text x="654" y="258" fill="#FFFFFF" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700">public.management_updates</text>
+  <text x="654" y="275" fill="#B6C9BF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Department replies (FK -&gt; report)</text>
+
+  <!-- Table 3 -->
+  <rect x="640" y="300" width="240" height="52" rx="8" fill="#1B362A" stroke="#36624D" />
+  <text x="654" y="322" fill="#FFFFFF" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700">public.contact_messages</text>
+  <text x="654" y="339" fill="#B6C9BF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Citizen helpdesk submissions</text>
+
+  <!-- Connector: Database Layer -> PostgREST API -->
+  <line x1="572" y1="123" x2="636" y2="123" stroke="#2D6A4F" stroke-width="1.8" marker-end="url(#arrowGreen)" />
+  <line x1="556" y1="223" x2="604" y2="223" stroke="#2D6A4F" stroke-width="1.6" />
+  <line x1="556" y1="318" x2="604" y2="318" stroke="#2D6A4F" stroke-width="1.6" />
+  <path d="M604 318V123H636" stroke="#2D6A4F" stroke-width="1.6" fill="none" marker-end="url(#arrowGreen)" />
+
+  <!-- Connector: PostgREST API -> PostgreSQL Tables -->
+  <line x1="760" y1="150" x2="760" y2="168" stroke="#8CD1AC" stroke-width="1.6" />
+</svg>
