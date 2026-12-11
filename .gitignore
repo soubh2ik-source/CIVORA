@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+*.tsbuildinfo
+
+# Environment & local secrets
+.env
+.env.*
+
+# Logs & temporary tool artifacts
+*.log
+.playwright-mcp/
+
+# OS files
+.DS_Store
+Thumbs.db
