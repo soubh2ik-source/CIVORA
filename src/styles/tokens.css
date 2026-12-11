@@ -1,0 +1,50 @@
+:root {
+  /* Palette — Locked to CIVORA Hero Mockup */
+  --civora-bg-canvas: #F5F4F0;
+  --civora-bg-surface: #FAF9F6;
+  --civora-bg-white: #FFFFFF;
+  --civora-bg-badge: #E4EBE5;
+  --civora-bg-badge-border: #D3E0D6;
+
+  --civora-ink-primary: #0F171A;
+  --civora-ink-secondary: #4B5551;
+  --civora-ink-muted: #6E7874;
+
+  --civora-green-deep: #132920;
+  --civora-green-deep-hover: #1B3B2E;
+  --civora-green-accent: #2D6A4F;
+  --civora-green-soft: #E9F0EA;
+
+  /* Hairlines & Borders ("Linings") */
+  --civora-line-hairline: #DCDAD3;
+  --civora-line-subtle: #E6E4DD;
+  --civora-arc-stroke: rgba(45, 106, 79, 0.24);
+  --civora-arc-fill: rgba(211, 224, 214, 0.28);
+
+  /* Status Semantic Tokens */
+  --civora-status-reported-bg: #F3EFE4;
+  --civora-status-reported-text: #7C5812;
+  --civora-status-progress-bg: #E6EEF5;
+  --civora-status-progress-text: #1F4E78;
+  --civora-status-resolved-bg: #E4EBE5;
+  --civora-status-resolved-text: #22543D;
+  --civora-status-urgent-bg: #F8E8E6;
+  --civora-status-urgent-text: #992B25;
+
+  /* Typography */
+  --civora-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --civora-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Type Linings & Measure */
+  --civora-leading-display: 1;
+  --civora-leading-subhead: 1.18;
+  --civora-leading-body: 1.55;
+  --civora-leading-table: 1.4;
+  --civora-measure-hero: 48ch;
+  --civora-measure-prose: 65ch;
+
+  /* Radii & Elevation */
+  --civora-radius-card: 14px;
+  --civora-radius-pill: 9999px;
+  --civora-shadow-floating: 0 10px 28px -8px rgba(15, 23, 26, 0.12), 0 2px 6px rgba(15, 23, 26, 0.04);
+}
